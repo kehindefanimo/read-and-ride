@@ -1,13 +1,90 @@
-{% extends "base.html" %}
+{% extends "base.html" %} {% block title %}Read and Ride{% endblock %} {% block
+content %}
 
-{% block title %}Read and Ride{% endblock %}
+<!-- Section 1: Intro banner -->
+<section class="intro p-5 mb-4 rounded-3">
+    <div class="row align-items-center g-4">
 
-{% block content %}
-    <h1>Read and Ride</h1>
-    <p>Welcome to Read and Ride!</p>
-    <p>Enjoy your reading and riding experience!</p>
-    <p>Check out our latest articles and tips for a great ride.</p>
-    <p> </p>
-    <p>Courtesy of the Read and Ride team [Taiwo, Kenny, Valentina]</p>
+        <!-- Left column: text -->
+        <div class="col-lg-6">
+            <h1 class="display-4 fw-bold">Read and Ride</h1>
+            <p class="lead">Enjoy your reading and riding experience!</p>
+            <a href="{{ url_for('books') }}" class="btn btn-primary btn-lg">Browse Books</a>
+        </div>
 
-    {% endblock %}
+        <!-- Right column: picture -->
+        <div class="col-lg-6">
+            <img src="{{ url_for('static', filename='read_ride.png') }}"
+                 alt="Two train passengers: one reading a book, labelled Read, and one looking out of the window, labelled Ride"
+                 class="img-fluid rounded-3 intro-img">
+        </div>
+
+    </div>
+</section>
+
+<!-- Section 2: How it works -->
+<section class="mb-5">
+  <h2 class="mb-4">How it works</h2>
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h3 class="h5 card-title">1. Browse</h3>
+          <p class="card-text">Find an e-book that fits your journey.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h3 class="h5 card-title">2. Reserve</h3>
+          <p class="card-text">Reserve it before you travel.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h3 class="h5 card-title">3. Read on the train</h3>
+          <p class="card-text">
+            Select the e-book of your choice and enjoy reading while you are on
+            the train: it's ready when you board.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 3: Why Read and Ride -->
+<section class="why mb-5">
+  <h2 class="mb-3">Why Read and Ride?</h2>
+
+  <div class="row g-4 align-items-center">
+    <!-- Left: the problem and solution -->
+    <div class="col-md-7">
+      <p>THE PROBLEM: what happens to travel time on trains now?</p>
+      <p>THE SOLUTION: how Read and Ride fixes it.</p>
+    </div>
+
+    <!-- Right: key benefits -->
+    <div class="col-md-5">
+      <ul class="list-group">
+        <li class="list-group-item">
+          BENEFIT 1, e.g. book ready before you board
+        </li>
+        <li class="list-group-item">
+          BENEFIT 2, e.g. no relying on train Wi-Fi
+        </li>
+        <li class="list-group-item">
+          BENEFIT 3, e.g. pick a book that fits your journey time
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

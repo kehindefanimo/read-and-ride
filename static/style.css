@@ -29,6 +29,15 @@ body.read-and-ride-page {
     background-color: rgba(28, 29, 34, 0.68);
 }
 
+.intro {
+    background-color: #1e3a5f;
+    color: #ffffff;
+}
+
+.intro-img {
+    border: 3px solid #e8f503;
+}
+
 #main-content img {
     display: block;
     max-width: 100%;
@@ -55,7 +64,7 @@ h1,
 h2,
 h3,
 h4 {
-  color: rgba(10, 118, 11, 0.966);
+  color: rgba(13, 179, 16, 0.966);
   font-family: "Courier New", Courier, monospace;
 }
 

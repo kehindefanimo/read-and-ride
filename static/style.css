@@ -1,0 +1,67 @@
+/* Show the poster across the whole Read and Ride page only. */
+body {
+    min-height: 100vh;
+    color: #1805f1fa;
+}
+
+body.read-and-ride-page {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0.58)), url("/static/read-and-ride.jpg");
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+/* Keep the page content and sidebar in one responsive Bootstrap row. */
+.page-layout {
+    align-items: flex-start;
+}
+
+#main-content
+{
+    min-width: 0;
+    margin-top: 20px;
+    padding: 24px;
+    border-radius: 10px;
+    background-color: rgba(15, 48, 31, 0.959);
+}
+
+#main-content:has(div.read-and-ride-page) {
+    background-color: rgba(28, 29, 34, 0.68);
+}
+
+#main-content img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+footer {
+    color: #fff;
+}
+
+@media (max-width: 767.98px) {
+    body.read-and-ride-page {
+        background-attachment: scroll;
+    }
+
+}
+
+.btn:hover {
+  background-color: #d309ea;
+  transform: scale(1.03);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: rgba(10, 118, 11, 0.966);
+  font-family: "Courier New", Courier, monospace;
+}
+
+#sidebar .card-header 
+{
+  background-color: rgba(126, 142, 248, 0.902);
+  color: #e4fd04;
+  font-family: "Courier New", Courier, monospace;
+}

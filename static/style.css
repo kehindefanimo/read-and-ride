@@ -1,7 +1,7 @@
 /* Show the poster across the whole Read and Ride page only. */
 body {
     min-height: 100vh;
-    color: #1805f1fa;
+    color: #040128fa;
 }
 
 body.read-and-ride-page {
@@ -35,7 +35,7 @@ body.read-and-ride-page {
 }
 
 .intro-img {
-    border: 3px solid #e8f503;
+    padding: 0;
 }
 
 #main-content img {

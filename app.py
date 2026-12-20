@@ -37,50 +37,54 @@ def about():
 def books():
     return render_template("books.html")
 
+@app.route('/login/', methods=('GET', 'POST'))
+def login():
+    return render_template('login.html', title="Login")
+
 # Register Page
 @app.route('/register/', methods=('GET', 'POST'))
 def register():
+    return render_template('register.html', title="Register")
+# # If the request method is POST, process the form submission
+#     if request.method == 'POST':
 
-# If the request method is POST, process the form submission
-    if request.method == 'POST':
+#         # Get the username and password from the form
+#         username = request.form['username']
+#         password = request.form['password']
+#         repassword = request.form['repassword']
 
-        # Get the username and password from the form
-        username = request.form['username']
-        password = request.form['password']
-        repassword = request.form['repassword']
+#         # Simple validation checks
+#         error = None
+#         if not username:
+#             error = 'Username is required!'
+#         elif not password or not repassword:
+#             error = 'Password is required!'
+#         elif password != repassword:
+#             error = 'Passwords do not match!'
 
-        # Simple validation checks
-        error = None
-        if not username:
-            error = 'Username is required!'
-        elif not password or not repassword:
-            error = 'Password is required!'
-        elif password != repassword:
-            error = 'Passwords do not match!'
+#         # Display appropriate flash messages
+#         if error is None:
+#             flash(category='success', message=f"The Form Was Posted Successfully! Well Done {username}")
+#         else:
+#             flash(category='danger', message=error)
 
-        # Display appropriate flash messages
-        if error is None:
-            flash(category='success', message=f"The Form Was Posted Successfully! Well Done {username}")
-        else:
-            flash(category='danger', message=error)
+#         # Check if username already exists
+#         if get_user_by_username(username):
+#             error = 'Username already exists! Please choose a different one.'
 
-        # Check if username already exists
-        if get_user_by_username(username):
-            error = 'Username already exists! Please choose a different one.'
-
-        # If no errors, insert the new user
-        if error is None:
-            create_user(username, password)
-            flash(category='success', message=f"Registration successful! Welcome {username}!")
-            return redirect(url_for('login'))
-        else:
-            # Else, re-render the registration form with error messages
-            flash(category='danger', message=f"Registration failed: {error}")
-            return render_template('register.html', title="Register")
+#         # If no errors, insert the new user
+#         if error is None:
+#             create_user(username, password)
+#             flash(category='success', message=f"Registration successful! Welcome {username}!")
+#             return redirect(url_for('login'))
+#         else:
+#             # Else, re-render the registration form with error messages
+#             flash(category='danger', message=f"Registration failed: {error}")
+#             return render_template('register.html', title="Register")
 
     
-    # If the request method is GET, just render the registration form
-    return render_template('register.html', title="Register")
+#     # If the request method is GET, just render the registration form
+#     return render_template('register.html', title="Register")
 
 # run the application
 if __name__ == "__main__":

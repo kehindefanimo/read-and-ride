@@ -1,4 +1,4 @@
-# Read and Ride
+## Read and Ride
 
 A Flask web app that lets train travellers reserve an e-book before their journey.
 EFSSD Task 2 group project, Sheffield Hallam University.

@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for, flash
+from flask import Flask, render_template, request, redirect, url_for, flash, session 
 from flask_wtf import CSRFProtect
 from flask_wtf.csrf import generate_csrf
 from db.db import *
@@ -8,6 +8,7 @@ app = Flask(__name__)
 
 app.secret_key = 'your_secret_key' # Required for CSRF protection
 csrf = CSRFProtect(app) # This automatically protects all POST routes
+app.config['WTF_CSRF_TIME_LIMIT'] = None   # Disable CSRF token expiration for simplicity
 # Create the csrf_token global variable
 @app.context_processor
 def inject_csrf_token():
@@ -40,14 +41,35 @@ def books():
 
 @app.route('/login/', methods=('GET', 'POST'))
 def login():
+    if request.method == 'POST':
+        username = request.form['username'].strip()
+        password = request.form['password']
+
+        # Check the username and hashed password
+        user = validate_login(username, password)
+
+        if user:
+            # Remember who is logged in
+            session['user_id'] = user['user_id']
+            session['username'] = user['username']
+            session['is_admin'] = user['is_admin']
+            flash(f'Welcome back, {username}!', 'success')
+            return redirect(url_for('home'))
+
+        flash('Invalid username or password.', 'danger')
+
     return render_template('login.html', title="Login")
 
-
+@app.route('/logout/')
+def logout():
+    session.clear()      # this help toforget the logged-in user
+    flash('You have been logged out.', 'success')
+    return redirect(url_for('home'))
 
 # Register Page
 @app.route('/register/', methods=('GET', 'POST'))
 def register():
-    # return render_template('register.html', title="Register")
+    
 # If the request method is POST, process the form submission
     if request.method == 'POST':
 

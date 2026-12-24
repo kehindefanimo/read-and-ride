@@ -1,5 +1,4 @@
 -- Read and Ride database schema
--- Run with: sqlite3 db/readride.db
 
 -- Turn on foreign key checking
 PRAGMA foreign_keys = ON;
@@ -23,7 +22,9 @@ CREATE TABLE books (
     author TEXT  NOT NULL,
     title TEXT  NOT NULL,
     genre  TEXT  NOT NULL,
-    reading_minutes INTEGER NOT NULL CHECK (reading_minutes > 0)
+    reading_minutes INTEGER NOT NULL CHECK (reading_minutes > 0),
+    ebook_url TEXT NOT NULL,
+    cover TEXT
 );
 
 -- Table 3. Reservations: links users and books (many-to-many)

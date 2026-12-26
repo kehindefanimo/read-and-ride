@@ -24,7 +24,7 @@ CREATE TABLE books (
     genre  TEXT  NOT NULL,
     reading_minutes INTEGER NOT NULL CHECK (reading_minutes > 0),
     ebook_url TEXT NOT NULL,
-    cover TEXT
+    cover TEXT NOT NULL DEFAULT 'default.jpg'
 );
 
 -- Table 3. Reservations: links users and books (many-to-many)

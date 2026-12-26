@@ -1,8 +1,42 @@
-{% extends "base.html" %}
+{% extends "base.html" %} {% block title %}Books{% endblock %} {% block content
+%}
+<h1 class="mb-4">Books for your journey</h1>
 
-{% block title %}Books - Read and Ride{% endblock %}
+<div class="row g-4">
+  {% for book in books %}
+  <div class="col-md-4 col-lg-3">
+    <div class="card h-100 shadow-sm">
+      <img src="{{ url_for('static', filename='covers/' + book['cover']) }}" class="card-img-top img-fluid"
+        alt="Cover image for {{ book['title'] }}"
+      />
+      <div class="card-body">
+        <h2 class="h5 card-title">{{ book['title'] }}</h2>
+        <p class="card-text mb-1">by {{ book['author'] }}</p>
+        <span class="badge bg-secondary">{{ book['genre'] }}</span>
+        <p class="card-text mt-2">
+          About {{ book['reading_minutes'] }} minutes
+        </p>
 
-{% block content %}
-    <h1>Our E-Books</h1>
-    <p>Browse and reserve a book before your journey.</p>
+        {% if session.get('user_id') %}
+        <a
+          href="{{ book['ebook_url'] }}"
+          target="_blank"
+          rel="noopener"
+          class="btn btn-sm btn-primary"
+          >Read</a
+        >
+        {% else %}
+        <a
+          href="{{ url_for('login') }}"
+          class="btn btn-sm btn-outline-secondary"
+          >Log in to read</a
+        >
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <p>No books available yet.</p>
+  {% endfor %}
+</div>
 {% endblock %}

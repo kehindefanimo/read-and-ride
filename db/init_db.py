@@ -28,7 +28,7 @@ cur.execute("INSERT INTO users (username, password, is_admin) VALUES (?, ?, ?)",
 # Create books based on books_data in test_data.py
 for book in books_data:
     cur.execute("INSERT INTO books (author, title, genre, reading_minutes, ebook_url, cover) VALUES (?, ?, ?, ?, ?, ?)",
-                (book['author'], book['title'], book['genre'], book['reading_minutes'], book['ebook_url'], book.get('cover', None))
+                (book['author'], book['title'], book['genre'], book['reading_minutes'], book['ebook_url'], book.get('cover', 'default.jpg'))
                 )
 
 # Commit the changes to the database and close the connection

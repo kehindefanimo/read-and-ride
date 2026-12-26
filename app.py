@@ -53,7 +53,7 @@ def login():
             session['user_id'] = user['user_id']
             session['username'] = user['username']
             session['is_admin'] = user['is_admin']
-            flash(f'Welcome back, {username}!', 'success')
+            flash(f'Welcome to {siteName}, {username}!', 'success')
             return redirect(url_for('home'))
 
         flash('Invalid username or password.', 'danger')
@@ -100,7 +100,7 @@ def register():
         # If no errors, insert the new user
         if error is None:
             create_user(username, password)
-            flash(category='success', message=f"Registration successful! Welcome {username}!")
+            flash(category='success', message=f"Registration successful! Welcome to {siteName}, {username}!")
             return redirect(url_for('login'))
         else:
             # Else, re-render the registration form with error messages

@@ -5,4 +5,13 @@
 {% block content %}
 <h1>Reserve a book</h1>
 <p>You are reserving: {{ book['title'] }}</p>
+
+<form method="post" class="col-md-3">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+    <label for="journey_date" class="form-label">Journey date</label>
+    <input type="date" name="journey_date" id="journey_date" class="form-control mb-3" required>
+
+    <button type="submit" class="btn btn-success">Confirm reservation</button>
+</form>
 {% endblock %}

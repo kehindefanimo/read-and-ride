@@ -42,9 +42,22 @@ def books():
     return render_template("books.html", books=books)
 
 # Reserve a book
-@app.route("/reserve/<int:book_id>")
+@app.route("/reserve/<int:book_id>", methods=('GET', 'POST'))
 def reserve(book_id):
+    # Only logged-in users can reserve
+    if not session.get('user_id'):
+        flash('Please log in to reserve a book.', 'danger')
+        return redirect(url_for('login'))
+
     book = get_book_by_id(book_id)
+
+    # User clicked confirm, so save their booking 
+    if request.method == 'POST':
+        journey_date = request.form['journey_date']
+        create_reservation(session['user_id'], book_id, journey_date)
+        flash('Your book is reserved!', 'success')
+        return redirect(url_for('books'))
+
     return render_template("reserve.html", book=book)
 
 # login Page

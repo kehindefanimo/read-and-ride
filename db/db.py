@@ -12,6 +12,8 @@ __all__ = [
     "get_user_by_id",
     "get_all_books",
     "get_book_by_id",
+    
+    "create_reservation",
 ]
 
 # Connect to the SQLite database
@@ -78,3 +80,11 @@ def get_book_by_id(book_id):
     if book is None:
         abort(404)
     return book
+
+# Save a new reservation
+def create_reservation(user_id, book_id, journey_date):
+    conn = get_db_connection()
+    conn.execute('INSERT INTO reservations (user_id, book_id, journey_date) VALUES (?, ?, ?)',
+                 (user_id, book_id, journey_date))
+    conn.commit()
+    conn.close()

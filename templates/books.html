@@ -6,7 +6,9 @@
   {% for book in books %}
   <div class="col-md-4 col-lg-3">
     <div class="card h-100 shadow-sm">
-      <img src="{{ url_for('static', filename='covers/' + book['cover']) }}" class="card-img-top img-fluid"
+      <img
+        src="{{ url_for('static', filename='covers/' + book['cover']) }}"
+        class="card-img-top img-fluid"
         alt="Cover image for {{ book['title'] }}"
       />
       <div class="card-body">
@@ -18,13 +20,10 @@
         </p>
 
         {% if session.get('user_id') %}
-        <a
-          href="{{ book['ebook_url'] }}"
-          target="_blank"
-          rel="noopener"
-          class="btn btn-sm btn-primary"
-          >Read</a
-        >
+        <a href="{{ book['ebook_url'] }}" target="_blank" rel="noopener" class="btn btn-sm btn-primary">Read</a>
+        <a href="{{ url_for('reserve', book_id=book['book_id']) }}" class="btn btn-sm btn-success">Reserve</a>
+      
+
         {% else %}
         <a
           href="{{ url_for('login') }}"

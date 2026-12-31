@@ -30,15 +30,24 @@ def inject_site_name():
 def home():
     return render_template("index.html")
 
+# About Page
 @app.route("/about")
 def about():
     return render_template("about.html")
 
+# Books Page
 @app.route("/books")
 def books():
     books = get_all_books()
     return render_template("books.html", books=books)
 
+# Reserve a book
+@app.route("/reserve/<int:book_id>")
+def reserve(book_id):
+    book = get_book_by_id(book_id)
+    return render_template("reserve.html", book=book)
+
+# login Page
 @app.route('/login/', methods=('GET', 'POST'))
 def login():
     if request.method == 'POST':

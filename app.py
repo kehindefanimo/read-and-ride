@@ -56,9 +56,20 @@ def reserve(book_id):
         journey_date = request.form['journey_date']
         create_reservation(session['user_id'], book_id, journey_date)
         flash('Your book is reserved!', 'success')
-        return redirect(url_for('books'))
+        return redirect(url_for('my_reservations'))
 
     return render_template("reserve.html", book=book)
+
+# Show the user's reservations
+@app.route("/my-reservations")
+def my_reservations():
+    # Only logged-in users have reservations
+    if not session.get('user_id'):
+        flash('Please log in to see your reservations.', 'danger')
+        return redirect(url_for('login'))
+
+    reservations = get_user_reservations(session['user_id'])
+    return render_template("my_reservations.html", reservations=reservations)
 
 # login Page
 @app.route('/login/', methods=('GET', 'POST'))

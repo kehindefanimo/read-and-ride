@@ -11,9 +11,9 @@ __all__ = [
     "get_user_by_username",
     "get_user_by_id",
     "get_all_books",
-    "get_book_by_id",
-    
+    "get_book_by_id",  
     "create_reservation",
+    "get_user_reservations",
 ]
 
 # Connect to the SQLite database
@@ -88,3 +88,17 @@ def create_reservation(user_id, book_id, journey_date):
                  (user_id, book_id, journey_date))
     conn.commit()
     conn.close()
+
+# Get user's reservations
+def get_user_reservations(user_id):
+    conn = get_db_connection()
+    reservations = conn.execute('''
+        SELECT reservations.reservation_id, reservations.journey_date,
+               books.title, books.author, books.ebook_url
+        FROM reservations
+        JOIN books ON reservations.book_id = books.book_id
+        WHERE reservations.user_id = ?
+        ORDER BY reservations.journey_date
+    ''', (user_id,)).fetchall()
+    conn.close()
+    return reservations

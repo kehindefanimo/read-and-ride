@@ -37,3 +37,9 @@ block content %}
 <p>You have no reservations yet.</p>
 <a href="{{ url_for('books') }}" class="btn btn-primary">Browse Books</a>
 {% endif %} {% endblock %}
+
+
+<form method="post" action="{{ url_for('cancel', reservation_id=reservation['reservation_id']) }}" class="d-inline">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
+</form>

@@ -14,6 +14,7 @@ __all__ = [
     "get_book_by_id",  
     "create_reservation",
     "get_user_reservations",
+    "cancel_reservation"
 ]
 
 # Connect to the SQLite database
@@ -102,3 +103,11 @@ def get_user_reservations(user_id):
     ''', (user_id,)).fetchall()
     conn.close()
     return reservations
+
+# Cancel a reservation (only if it belongs to this user)
+def cancel_reservation(reservation_id, user_id):
+    conn = get_db_connection()
+    conn.execute('DELETE FROM reservations WHERE reservation_id = ? AND user_id = ?',
+                 (reservation_id, user_id))
+    conn.commit()
+    conn.close()

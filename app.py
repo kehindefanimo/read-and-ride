@@ -71,6 +71,17 @@ def my_reservations():
     reservations = get_user_reservations(session['user_id'])
     return render_template("my_reservations.html", reservations=reservations)
 
+# Cancel a reservation
+@app.route("/cancel/<int:reservation_id>", methods=('POST',))
+def cancel(reservation_id):
+    if not session.get('user_id'):
+        flash('Please log in first.', 'danger')
+        return redirect(url_for('login'))
+
+    cancel_reservation(reservation_id, session['user_id'])
+    flash('Your reservation is cancelled.', 'success')
+    return redirect(url_for('my_reservations'))
+
 # login Page
 @app.route('/login/', methods=('GET', 'POST'))
 def login():

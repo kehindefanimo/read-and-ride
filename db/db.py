@@ -14,7 +14,8 @@ __all__ = [
     "get_book_by_id",  
     "create_reservation",
     "get_user_reservations",
-    "cancel_reservation"
+    "cancel_reservation",
+    "already_reserved",
 ]
 
 # Connect to the SQLite database
@@ -111,3 +112,12 @@ def cancel_reservation(reservation_id, user_id):
                  (reservation_id, user_id))
     conn.commit()
     conn.close()
+
+
+# Check if this user already has this book on this date
+def already_reserved(user_id, book_id, journey_date):
+    conn = get_db_connection()
+    row = conn.execute('SELECT * FROM reservations WHERE user_id = ? AND book_id = ? AND journey_date = ?',
+                       (user_id, book_id, journey_date)).fetchone()
+    conn.close()
+    return row is not None

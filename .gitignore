@@ -1,3 +1,5 @@
 venv/
 .DS_Store
 *.sqbpro
+__pycache__/
+db/readride.db

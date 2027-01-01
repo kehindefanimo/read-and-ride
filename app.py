@@ -2,6 +2,8 @@ from flask import Flask, render_template, request, redirect, url_for, flash, ses
 from flask_wtf import CSRFProtect
 from flask_wtf.csrf import generate_csrf
 from db.db import *
+from datetime import date
+
 # create a Flask application instance
 
 app = Flask(__name__)
@@ -51,9 +53,18 @@ def reserve(book_id):
 
     book = get_book_by_id(book_id)
 
-    # User clicked confirm, so save their booking 
+# User clicked confirm, so save their booking 
     if request.method == 'POST':
         journey_date = request.form['journey_date']
+
+        # Check the date before saving
+        if not journey_date or journey_date < date.today().isoformat():
+            flash('Please choose today or a future date.', 'danger')
+            return redirect(url_for('reserve', book_id=book_id))
+        if already_reserved(session['user_id'], book_id, journey_date):
+            flash('You have already reserved this book for that date.', 'danger')
+            return redirect(url_for('reserve', book_id=book_id))      
+       
         create_reservation(session['user_id'], book_id, journey_date)
         flash('Your book is reserved!', 'success')
         return redirect(url_for('my_reservations'))
